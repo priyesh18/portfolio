@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priyesh Patel · Software engineer</title>
+<meta name="description" content="Priyesh Patel, Engineering VP at Goldman Sachs (Private Wealth Management). A portfolio of the games and money tools I build, priced in commits.">
+<meta property="og:title" content="Priyesh Patel ($PRIY)">
+<meta property="og:description" content="Engineering VP at Goldman Sachs. Builder of games and money tools, priced in commits.">
+<meta property="og:url" content="https://priyeshpatel.me/">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b0d12);--panel:light-dark(#f4f5f7,#141720);--ink:light-dark(#0b0d12,#f2f3f5);--soft:light-dark(#5d6270,#9aa0ad);
+  --line:light-dark(#e6e8ec,#232733);--up:light-dark(#00a37a,#2fd6a2);--upbg:light-dark(#e3f7f0,#0f2a22);
+  --night:#0b0d12;--nsoft:#9aa0ad;--nline:#242836;--glow:#2fd6a2;
+  --head:Manrope,system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;font-feature-settings:"tnum"}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,44px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--up);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.sec{padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--line)}
+.sub{color:var(--soft);margin:8px 0 0}
+.up{color:var(--up)}
+.sample{font-size:13px;color:var(--soft);margin-top:14px}
+.tk{flex:none;display:inline-grid;place-items:center;border-radius:14px;font:800 13px var(--head);color:#0b0d12;background:var(--c);width:52px;height:52px}
+.tk.s{width:auto;height:26px;padding:0 9px;border-radius:8px;font-size:12px}
+
+/* dark quote header: same in both themes */
+.q{background:var(--night);color:#f2f3f5;position:relative;overflow:hidden}
+.q::before{content:"";position:absolute;inset:auto -10% -40% 30%;height:80%;background:radial-gradient(closest-side,rgba(47,214,162,.18),transparent);pointer-events:none}
+.top{display:flex;align-items:center;gap:12px;min-height:64px;position:relative}
+.mono{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#f2f3f5;color:var(--night);font:800 14px var(--head)}
+.top nav{display:flex;gap:2px;margin-left:auto}
+.top nav a,.tb{display:grid;place-items:center;min-height:40px;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;border:0;background:none;color:#cfd3db}
+.top nav a:hover,.tb:hover{background:#1b1f2b;color:#fff}
+.tb{border:1px solid var(--nline)}
+@media(max-width:820px){.top nav{display:none}.tb{margin-left:auto}}
+.tape{overflow:hidden;border-block:1px solid var(--nline);font-size:14px;white-space:nowrap;position:relative}
+.tape div{display:inline-flex;gap:36px;padding:9px 0 9px 36px;animation:tape 45s linear infinite}
+.tape b{font-family:var(--head)}
+.tape .g{color:var(--glow);animation:flash 3s ease-in-out infinite}
+@keyframes tape{to{transform:translateX(-50%)}}
+@keyframes flash{0%,80%,100%{background:transparent}88%{background:rgba(47,214,162,.25)}}
+.tape:hover div{animation-play-state:paused}
+
+.name{padding-block:clamp(32px,5vw,64px) 0;position:relative}
+.ex{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--nsoft)}
+.sym{font:800 14px var(--head);color:var(--night);background:var(--glow);padding:3px 10px;border-radius:8px}
+.live{display:inline-flex;align-items:center;gap:7px}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 0 rgba(47,214,162,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,214,162,0)}100%{box-shadow:0 0 0 0 rgba(47,214,162,0)}}
+.name h1{font-size:clamp(56px,10vw,128px);letter-spacing:-.045em;line-height:.95;margin:14px 0 18px}
+.prof{max-width:62ch;font-size:clamp(17px,1.5vw,19px);color:#cfd3db;margin:0}
+.prof b{color:#fff;font-weight:600}
+.fde{margin:12px 0 0;font-size:15px;color:var(--nsoft);min-height:1.6em;transition:opacity .3s}
+.fde i{font-style:normal;color:#fff;font-weight:700}
+.fde.out{opacity:0}
+
+.quote{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(28px,4vw,48px) clamp(40px,5vw,72px);position:relative}
+@media(max-width:900px){.quote{grid-template-columns:1fr}}
+.px{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big{font:800 clamp(52px,7vw,88px)/1 var(--head);letter-spacing:-.04em}
+.big small{font-size:.3em;letter-spacing:0;font-weight:700;color:var(--nsoft);margin-left:6px}
+.pill{background:rgba(47,214,162,.15);color:var(--glow);padding:4px 12px;border-radius:999px;font-weight:700}
+.pl{color:var(--nsoft);font-size:15px}
+.chart{position:relative;margin-top:18px}
+.chart svg{display:block;width:100%;height:clamp(200px,26vw,300px);overflow:visible}
+.chart path.ln{filter:drop-shadow(0 0 8px rgba(47,214,162,.55))}
+.tip{position:absolute;top:0;pointer-events:none;transform:translateX(-50%);background:#f2f3f5;color:var(--night);font-size:13px;font-weight:600;padding:4px 8px;border-radius:8px;white-space:nowrap;opacity:0}
+.ranges{display:flex;gap:4px;margin-top:12px}
+.ranges button{min-height:40px;min-width:52px;border:0;background:none;border-radius:10px;font-weight:600;color:var(--nsoft)}
+.ranges button[aria-pressed=true]{background:rgba(47,214,162,.15);color:var(--glow)}
+.note{font-size:13px;color:var(--nsoft);margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;align-self:start;border-top:1px solid var(--nline)}
+.stats div{padding:14px 0;border-bottom:1px solid var(--nline)}
+.stats div:nth-child(odd){padding-right:16px}
+.stats span{display:block;font-size:13px;color:var(--nsoft)}
+.stats b{font:800 19px var(--head)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-grid;place-items:center;min-height:48px;padding:0 22px;border-radius:14px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--bg)}
+.q .btn{background:transparent;border-color:var(--nline);color:#f2f3f5}
+.btn.go,.q .btn.go{background:var(--glow);color:var(--night);border-color:transparent}
+
+/* segments */
+.hd{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.2fr) 90px 90px 104px;gap:16px;align-items:center;padding:0 16px 10px;font-size:13px;color:var(--soft);margin-top:28px}
+.hd span:nth-child(n+3){text-align:right}
+details.h{border-top:1px solid var(--line)}
+details.h:last-of-type{border-bottom:1px solid var(--line)}
+details.h summary{list-style:none;display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.2fr) 90px 90px 104px;gap:16px;align-items:center;padding:18px 16px;cursor:pointer;border-radius:16px}
+details.h summary::-webkit-details-marker{display:none}
+details.h summary:hover{background:var(--panel)}
+.nm{display:flex;gap:14px;align-items:center}
+.nm b{display:block;font:800 19px var(--head)}
+.nm span{color:var(--soft);font-size:14px}
+.spark{width:100%;height:44px}
+.num{text-align:right;font:700 18px var(--head)}
+.num small{display:block;font:500 12px var(--body);color:var(--soft)}
+.buy{display:grid;place-items:center;min-height:44px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.buy:hover{background:var(--up);color:#fff}
+.det{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;padding:4px 16px 28px}
+.det svg{width:100%;height:180px;display:block}
+.det dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-content:start}
+.det dt{color:var(--soft)}.det dd{margin:0;font-weight:600}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--panel);font-weight:500}
+@media(max-width:820px){
+  .hd{display:none}
+  details.h summary{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
+  details.h .spark{grid-column:1/-1;order:3}
+  details.h .num.t{display:none}
+  details.h .buy{grid-column:1/-1;order:4}
+  .det{grid-template-columns:1fr}}
+
+/* news + calendar */
+.nc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+@media(max-width:900px){.nc{grid-template-columns:1fr}}
+.news{list-style:none;margin:24px 0 0;padding:0}
+.news li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.news p{margin:0;font-weight:600;line-height:1.4}
+.news time{display:block;font-size:13px;color:var(--soft);font-weight:400;margin-top:4px}
+.cal{display:grid;gap:12px;margin-top:24px}
+.ev{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:var(--panel);border-radius:18px;padding:14px}
+.dt{display:grid;place-items:center;height:72px;border-radius:14px;background:var(--bg);text-align:center;line-height:1.1}
+.dt b{font:800 24px var(--head);display:block}
+.dt span{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.ev p{margin:0;font-weight:600}
+.ev small{color:var(--soft)}
+
+/* ratings */
+.rate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px}
+@media(max-width:820px){.rate{grid-template-columns:1fr}}
+.cons{background:var(--night);color:#f2f3f5;border-radius:24px;padding:28px}
+.cons span{color:var(--nsoft);font-size:14px}
+.cons b{display:block;font:800 clamp(36px,4vw,52px)/1.05 var(--head);color:var(--glow);margin:6px 0}
+.meter{display:flex;gap:6px;margin-top:16px}
+.meter i{flex:1;height:10px;border-radius:5px;background:#2a2f3d}
+.meter i.on{background:var(--glow)}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.badges>div{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px}
+.badges b{display:block;font:800 16px var(--head)}
+.ok{color:var(--up);font-weight:600;font-size:14px}
+.bad{color:#e5484d;font-weight:600;font-size:14px}
+
+
+/* positions */
+.pos{list-style:none;margin:28px 0 0;padding:0}
+.pos li{display:grid;grid-template-columns:52px minmax(0,1.4fr) minmax(0,1.2fr) auto;gap:16px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.pos li:last-child{border-bottom:1px solid var(--line)}
+.pos b{display:block;font:800 19px var(--head)}
+.pos span,.pos time{color:var(--soft);font-size:15px}
+.pos .st{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--panel)}
+.pos .st.open{background:var(--upbg);color:var(--up)}
+.pos p{margin:0}
+@media(max-width:700px){.pos li{grid-template-columns:52px minmax(0,1fr)}.pos li>p,.pos li>.st{grid-column:2;justify-self:start}}
+
+/* notes + closed */
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.list{list-style:none;margin:24px 0 0;padding:0}
+.list a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;min-height:44px}
+.list a:hover b{color:var(--up)}
+.list b{font-weight:600}
+.list span{color:var(--soft);font-size:14px;white-space:nowrap}
+details.closed{margin-top:24px}
+details.closed summary{display:inline-grid;place-items:center;min-height:48px;padding:0 20px;border:1px solid var(--line);border-radius:14px;font-weight:600;cursor:pointer;list-style:none}
+details.closed summary::-webkit-details-marker{display:none}
+
+footer{background:var(--night);color:#f2f3f5}
+footer .w{padding-block:clamp(48px,7vw,88px)}
+footer .row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+footer .btn{background:transparent;border-color:var(--nline);color:#f2f3f5}
+.fine{margin-top:48px;padding-top:20px;border-top:1px solid var(--nline);font-size:13px;color:var(--nsoft);max-width:90ch}
+.fine p{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.tape div,.tape .g,.live i{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="q">
+  <div class="w top">
+    <div class="mono">PP</div>
+    <nav aria-label="Sections"><a href="#segments">Segments</a><a href="#news">News</a><a href="#ratings">Ratings</a><a href="#positions">Positions</a></nav>
+    <button class="tb" id="theme" aria-label="Colour theme">Auto</button>
+  </div>
+  <div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+  <div class="w name">
+    <div class="ex"><span class="sym">$PRIY</span><span>Builder exchange</span><span class="live"><i></i>Market open</span></div>
+    <h1>Priyesh Patel</h1>
+    <p class="prof"><b>Engineering Vice President at Goldman Sachs</b>, Private Wealth Management, on the trading and portfolio management team in Dallas. After hours I build games and money tools, and ship every one of them.</p>
+    <p class="fde" id="fde" aria-live="polite"></p>
+  </div>
+
+  <div class="w quote">
+    <div>
+      <div class="px"><span class="big"><span id="total">0</span><small>commits</small></span><span class="pill" id="chg">▲ 0</span><span class="pl">past 30 days</span></div>
+      <div class="chart"><svg id="main" role="img" aria-label="Cumulative commits across all projects"></svg><div class="tip" id="tip"></div></div>
+      <div class="ranges" role="group" aria-label="Chart range"><button data-r="30">1M</button><button data-r="90">3M</button><button data-r="365">1Y</button><button data-r="0">All</button></div>
+      <p class="note">Price is commits shipped, read from each project's git history. <span id="asof"></span></p>
+    </div>
+    <div>
+      <div class="stats" id="stats"></div>
+      <div class="btns">
+        <a class="btn go" href="#segments">View segments</a>
+        <a class="btn" href="https://github.com/priyesh18">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/priyeshpatel18">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="segments" style="border-top:0"><div class="w">
+  <h2>Segments</h2>
+  <p class="sub">What $PRIY builds. All live; Buy opens the app.</p>
+  <div class="hd" aria-hidden="true"><span>Segment</span><span>Price history</span><span>Commits</span><span>30 days</span><span></span></div>
+  <div id="rows"></div>
+</div></section>
+
+<section class="sec" id="news"><div class="w nc">
+  <div>
+    <h2>Latest news</h2>
+    <p class="sub">Straight from the commit log.</p>
+    <ul class="news" id="newslist"></ul>
+  </div>
+  <div>
+    <h2>Earnings calendar</h2>
+    <p class="sub">Upcoming releases.</p>
+    <div class="cal" id="cal"></div>
+    <p class="sample" id="calnote"></p>
+  </div>
+</div></section>
+
+<section class="sec" id="ratings"><div class="w">
+  <h2>Analyst ratings</h2>
+  <p class="sub">Rated by the only analysts that never sleep: the build bots.</p>
+  <div class="rate">
+    <div class="cons"><span>Consensus</span><b id="cons">Strong build</b><span id="consl"></span><div class="meter" id="meter"></div></div>
+    <div class="badges" id="badges"></div>
+  </div>
+</div></section>
+
+<section class="sec" id="positions"><div class="w">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
+    <div><h2>Position history</h2><p class="sub">Where I've worked and studied.</p></div>
+    <a class="btn" href="Priyesh-Patel-Resume.pdf">Prospectus (résumé PDF)</a>
+  </div>
+  <ol class="pos" id="pos"></ol>
+</div></section>
+
+<section class="sec" id="notes"><div class="w two">
+  <div>
+    <h2>Research notes</h2>
+    <p class="sub">Articles I've written.</p>
+    <ul class="list" id="posts"></ul>
+  </div>
+  <div>
+    <h2>Closed positions</h2>
+    <p class="sub">Early college projects, kept for the record.</p>
+    <details class="closed"><summary>Show 6 closed positions</summary><ul class="list" id="arch"></ul></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div class="row">
+    <div><h2>Open a position in $PRIY</h2><p style="color:var(--nsoft);margin:10px 0 0">Say hello on LinkedIn, or read the code on GitHub.</p></div>
+    <div class="btns" style="margin:0"><a class="btn go" href="https://www.linkedin.com/in/priyeshpatel18">LinkedIn</a><a class="btn" href="https://github.com/priyesh18">GitHub</a></div>
+  </div>
+  <div class="fine">
+    <p>Past commits are not indicative of future commits. Not investment advice. $PRIY is not a real security and cannot be bought, sold or shorted.</p>
+    <p>Prices refresh twice a week. Segment performance includes typo fixes. Dividends are paid in shipped features.</p>
+    <p>© 2026 Priyesh Patel · priyeshpatel.me</p>
+  </div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+const META={
+ SUDK:{why:'Hints that teach you how to think.',tags:['Vanilla JS','PWA','Offline'],c:'#8fd0ff'},
+ TMBL:{why:'Housie with a food twist.',tags:['Vite','PWA'],c:'#ffd166'},
+ BRUN:{why:'Cats racing across cities, online.',tags:['Canvas','WebSockets','Workers'],c:'#7be0bd'},
+ BDGT:{why:'Knows my accounts, bills and loans. Demo data.',tags:['Next.js','SQL','Vercel'],c:'#ffb3cf'},
+ PRIY:{c:'#2fd6a2'}};
+const col=t=>(META[t]||{c:'#ddd'}).c;
+
+/* theme */
+const modes=['Auto','Light','Dark'];let mi=0;
+try{mi=Math.max(0,modes.indexOf(localStorage.getItem('portfolio-theme')))}catch(e){}
+const setTheme=()=>{const m=modes[mi];$('#theme').textContent=m;if(m=='Auto')delete root.dataset.theme;else root.dataset.theme=m.toLowerCase();try{localStorage.setItem('portfolio-theme',m)}catch(e){}};
+$('#theme').onclick=()=>{mi=(mi+1)%3;setTheme()};setTheme();
+
+/* F·D·E */
+const fde=[['Forward','Deployed'],['Fun','Driven'],['Finance','Domain']];let k=0;
+const showF=()=>{const[a,b]=fde[k];$('#fde').innerHTML=`F·D·E: <i>${a[0]}</i>${a.slice(1)} <i>${b[0]}</i>${b.slice(1)} <i>E</i>ngineer`};showF();
+if(!calm)setInterval(()=>{$('#fde').classList.add('out');setTimeout(()=>{k=(k+1)%3;showF();$('#fde').classList.remove('out')},300)},3200);
+
+/* static sections */
+const roles=[
+ ['GS','Goldman Sachs · Dallas, TX','Engineering Vice President','Connecting portfolio management and trading teams through the order management and rules engine. Earlier: Associate (2023–2026) and Analyst (2021–2023), building a web trading app for US equities and options.','Jul 2021 – now','Open','#c9d6ff'],
+ ['PN','Pickup Now · Plano, TX','Software Engineer','Shipped the public beta of a React Native app for last-mile furniture delivery.','Mar – Jul 2021','Closed','#ffd8a8'],
+ ['UB','University at Buffalo, SUNY','MS, Computer Science and Engineering','Won Best Hack embodying Facebook\'s mission at UB Hacking 2019.','Feb 2021','Matured','#e0d4ff'],
+ ['MU','University of Mumbai · D. J. Sanghvi','BE, Information Technology','Where it started.','Jun 2019','Matured','#d7f0c2']];
+$('#pos').innerHTML=roles.map(r=>`<li><div class="tk" style="--c:${r[6]}">${r[0]}</div><div><b>${r[1]}</b><span>${r[2]}</span></div><p>${r[3]} <time>${r[4]}</time></p><span class="st ${r[5]=='Open'?'open':''}">${r[5]}</span></li>`).join('');
+const posts=[['What exactly is Node.js?','https://www.freecodecamp.org/news/what-exactly-is-node-js-ae36e97449f5','Top 20 on Medium, May 2018 · 40,000+ claps'],['How does JavaScript really work? Part 1'],['How does JavaScript really work? Part 2'],['Web Components without a framework: build a modal'],['A reusable accordion component that works anywhere'],['Build a unit-testing suite with Mocha and Mongoose']];
+$('#posts').innerHTML=posts.map(([t,u,n])=>u?`<li><a href="${u}"><b>${t}<small class="up" style="display:block;font-weight:500;font-size:14px">${n}</small></b><span>freeCodeCamp ↗</span></a></li>`:`<li><a><b>${t}</b><span>Medium</span></a></li>`).join('');
+const arch=[['dynamo-keyValue-store','Java'],['react-eCommerce','React'],['typescript-node-api','TypeScript'],['book-store','PHP'],['cyber-bullying-prevention','Ionic'],['lifeline','Ionic']];
+$('#arch').innerHTML=arch.map(a=>`<li><a href="https://github.com/priyesh18/${a[0]}"><b>${a[0]}</b><span>${a[1]} ↗</span></a></li>`).join('');
+
+/* dates + series */
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const series=(days,start,end)=>{const m=new Map(days),out=[];let c=0;for(const[d,n]of days)if(d<ymd(start))c+=n;for(let t=new Date(start);t<=end;t.setDate(t.getDate()+1)){c+=m.get(ymd(t))||0;out.push([ymd(t),c])}return out};
+const fmt=s=>day(s).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+
+/* line + area chart; anim draws the line in */
+const draw=(svg,pts,{axis=false,stroke='var(--up)',anim=false,soft='var(--soft)'}={})=>{
+  const W=svg.clientWidth||300,H=svg.clientHeight||100,pad=axis?28:4;
+  const max=Math.max(1,...pts.map(p=>p[1])),min=axis?0:Math.min(...pts.map(p=>p[1]));
+  const x=i=>pts.length<2?W/2:i/(pts.length-1)*W,y=v=>H-pad-(v-min)/(max-min||1)*(H-pad-6);
+  const line=pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(p[1]).toFixed(1)}`).join('');
+  const id='g'+Math.random().toString(36).slice(2,7);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${stroke}" stop-opacity=".28"/><stop offset="1" stop-color="${stroke}" stop-opacity="0"/></linearGradient></defs>`+
+   (axis?`<text x="0" y="${H-6}" font-size="12" fill="${soft}">${fmt(pts[0][0])}</text><text x="${W}" y="${H-6}" font-size="12" fill="${soft}" text-anchor="end">${fmt(pts.at(-1)[0])}</text>`:'')+
+   `<path d="${line}L${W} ${H-pad}L0 ${H-pad}Z" fill="url(#${id})"/><path class="ln" d="${line}" fill="none" stroke="${stroke}" stroke-width="${axis?2.5:2}" stroke-linejoin="round" stroke-linecap="round" pathLength="1" ${anim?'stroke-dasharray="1" stroke-dashoffset="1"':''}/>`+
+   (axis?`<line class="cx" y1="0" y2="${H-pad}" stroke="${soft}" stroke-dasharray="3 3" opacity="0"/><circle class="cd" r="5" fill="${stroke}" opacity="0"/>`:'');
+  if(anim){const l=svg.querySelector('.ln');l.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1400,easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'})}
+  return{x,y,W};
+};
+const countUp=(el,to,pre='')=>{if(calm){el.textContent=pre+to;return}const t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1200,1);el.textContent=pre+Math.round(to*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+fetch('data.json').then(r=>r.json()).then(data=>{
+  const H=data.holdings,end=day(data.asOf);
+  const all=H.flatMap(h=>h.days),first=day(all.map(d=>d[0]).sort()[0]);
+  const merged=[...all.reduce((m,[d,n])=>m.set(d,(m.get(d)||0)+n),new Map())].sort((a,b)=>a[0]<b[0]?-1:1);
+  const total=H.reduce((s,h)=>s+h.total,0),l30=H.reduce((s,h)=>s+h.last30,0);
+  countUp($('#total'),total);countUp($('#chg'),l30,'▲ ');
+  $('#asof').textContent='As of '+fmt(data.asOf)+'.';
+
+  /* key stats */
+  const stats=[['Founded','2016'],['HQ','Dallas, Texas'],['Sector','Fintech · Games'],['Employees','1'],['Segments',H.length],['Active days',merged.length],['Commits',total],['Builds passing',`${H.filter(h=>h.ci=='success').length} of ${H.length}`]];
+  $('#stats').innerHTML=stats.map(s=>`<div><span>${s[0]}</span><b>${esc(s[1])}</b></div>`).join('');
+
+  /* tape */
+  const item=h=>`<span><b>$${esc(h.ticker)}</b> ${esc(h.name)} <span class="g">▲ ${h.last30}</span></span>`;
+  const one=H.map(item).join('')+`<span><b>$PRIY</b> ${total} <span class="g">▲ ${l30}</span></span>`;
+  $('#tape').innerHTML=one+one;
+  document.querySelectorAll('.tape .g').forEach((g,i)=>g.style.animationDelay=i*.6+'s');
+
+  /* main chart */
+  const svg=$('#main'),tip=$('#tip');let range=30,pts=[],geo,drawn=false;
+  const render=()=>{const s=range?new Date(end.getTime()-range*864e5):first;pts=series(merged,s,end);geo=draw(svg,pts,{axis:true,stroke:'#2fd6a2',soft:'#9aa0ad',anim:!drawn&&!calm});drawn=true;
+    document.querySelectorAll('.ranges button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===range))};
+  document.querySelectorAll('.ranges button').forEach(b=>b.onclick=()=>{range=+b.dataset.r;drawn=false;render()});
+  let seen=false;const ro=new ResizeObserver(()=>{if(seen)render();seen=true});ro.observe(svg);render();
+  svg.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(pts.length-1,Math.round((e.clientX-r.left)/r.width*(pts.length-1)))),p=pts[i];
+    const px=geo.x(i),py=geo.y(p[1]),cx=svg.querySelector('.cx'),cd=svg.querySelector('.cd');
+    cx.setAttribute('x1',px);cx.setAttribute('x2',px);cx.setAttribute('opacity',1);cd.setAttribute('cx',px);cd.setAttribute('cy',py);cd.setAttribute('opacity',1);
+    tip.style.left=px/geo.W*100+'%';tip.style.opacity=1;tip.textContent=`${fmt(p[0])} · ${p[1]} commits`});
+  svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;svg.querySelector('.cx')?.setAttribute('opacity',0);svg.querySelector('.cd')?.setAttribute('opacity',0)});
+
+  /* segments */
+  $('#rows').innerHTML=H.map((h,i)=>{const m=META[h.ticker]||{why:'',tags:[]};return `<details class="h"><summary>
+    <div class="nm"><div class="tk" style="--c:${col(h.ticker)}">$${esc(h.ticker)}</div><div><b>${esc(h.name)}</b><span>${esc(m.why)}</span></div></div>
+    <svg class="spark" data-i="${i}" aria-hidden="true"></svg>
+    <div class="num t">${h.total}<small>total</small></div>
+    <div class="num up">▲ ${h.last30}<small>30 days</small></div>
+    <a class="buy" href="${esc(h.url)}" onclick="event.stopPropagation()">Buy →</a></summary>
+    <div class="det"><svg data-big="${i}" aria-hidden="true"></svg><dl>
+      <dt>Listed</dt><dd>${fmt(h.since)}</dd><dt>Commits</dt><dd>${h.total}</dd><dt>Past 30 days</dt><dd class="up">▲ ${h.last30}</dd>
+      <dt>Build</dt><dd class="${h.ci=='success'?'ok':'bad'}">${h.ci=='success'?'Passing':esc(h.ci)}</dd>
+      <dt>Built with</dt><dd><div class="tags">${m.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></dd></dl></div></details>`}).join('');
+  const sp=()=>{document.querySelectorAll('svg[data-i]').forEach(s=>{const h=H[s.dataset.i];draw(s,series(h.days,new Date(end.getTime()-90*864e5),end))});
+    document.querySelectorAll('svg[data-big]').forEach(s=>{if(s.clientWidth){const h=H[s.dataset.big];draw(s,series(h.days,day(h.since),end),{axis:true})}})};
+  const ro2=new ResizeObserver(sp);ro2.observe($('#rows'));
+  document.querySelectorAll('details.h').forEach(d=>d.addEventListener('toggle',sp));
+
+  /* news */
+  $('#newslist').innerHTML=data.news.map(n=>`<li><span class="tk s" style="--c:${col(n.ticker)}">$${esc(n.ticker)}</span><p>${esc(n.text)}<time>${fmt(n.date)}</time></p></li>`).join('');
+
+  /* earnings calendar */
+  $('#cal').innerHTML=data.roadmap.map(r=>{const d=r.when?day(r.when):null;return `<div class="ev"><div class="dt">${d?`<b>${d.toLocaleDateString(undefined,{month:'short'})}</b><span>${d.getFullYear()}</span>`:'<b>TBD</b>'}</div><div><span class="tk s" style="--c:${col(r.ticker)}">$${esc(r.ticker)}</span><p style="margin-top:6px">${esc(r.title)}</p>${r.proposed?'<small>Proposed · est.</small>':''}</div></div>`}).join('');
+  $('#calnote').textContent=data.roadmap.some(r=>r.proposed)?'Proposed dates are estimates.':'';
+
+  /* ratings */
+  const pass=H.filter(h=>h.ci=='success').length;
+  $('#cons').textContent=pass==H.length?'Strong build':pass>=H.length/2?'Hold':'Under review';
+  $('#consl').textContent=`${pass} of ${H.length} latest builds passing`;
+  $('#meter').innerHTML=H.map((h,i)=>`<i class="${i<pass?'on':''}"></i>`).join('');
+  $('#badges').innerHTML=H.map(h=>`<div><span class="tk" style="--c:${col(h.ticker)}">$${esc(h.ticker)}</span><div><b>${esc(h.name)}</b><span class="${h.ci=='success'?'ok':'bad'}">${h.ci=='success'?'● Build passing':'● '+esc(h.ci)}</span></div></div>`).join('');
+}).catch(()=>{$('#total').textContent='—';$('#asof').textContent='Could not load project data.'});
+}
+</script>
+</body>
+</html>
