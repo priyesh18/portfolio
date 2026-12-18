@@ -260,7 +260,7 @@ footer .btn{background:transparent;border-color:var(--nline);color:#f2f3f5}
 <section class="sec" id="notes"><div class="w two">
   <div>
     <h2>Research notes</h2>
-    <p class="sub">Articles I've written.</p>
+    <p class="sub">Articles I've written, also on <a href="https://medium.com/@priyeshp18">Medium</a>.</p>
     <ul class="list" id="posts"></ul>
   </div>
   <div>
@@ -310,8 +310,14 @@ const roles=[
  ['UB','University at Buffalo, SUNY','MS, Computer Science and Engineering','Won Best Hack embodying Facebook\'s mission at UB Hacking 2019.','Feb 2021','Matured','#e0d4ff'],
  ['MU','University of Mumbai · D. J. Sanghvi','BE, Information Technology','Where it started.','Jun 2019','Matured','#d7f0c2']];
 $('#pos').innerHTML=roles.map(r=>`<li><div class="tk" style="--c:${r[6]}">${r[0]}</div><div><b>${r[1]}</b><span>${r[2]}</span></div><p>${r[3]} <time>${r[4]}</time></p><span class="st ${r[5]=='Open'?'open':''}">${r[5]}</span></li>`).join('');
-const posts=[['What exactly is Node.js?','https://www.freecodecamp.org/news/what-exactly-is-node-js-ae36e97449f5','Top 20 on Medium, May 2018 · 40,000+ claps'],['How does JavaScript really work? Part 1'],['How does JavaScript really work? Part 2'],['Web Components without a framework: build a modal'],['A reusable accordion component that works anywhere'],['Build a unit-testing suite with Mocha and Mongoose']];
-$('#posts').innerHTML=posts.map(([t,u,n])=>u?`<li><a href="${u}"><b>${t}<small class="up" style="display:block;font-weight:500;font-size:14px">${n}</small></b><span>freeCodeCamp ↗</span></a></li>`:`<li><a><b>${t}</b><span>Medium</span></a></li>`).join('');
+const posts=[['What exactly is Node.js?','https://www.freecodecamp.org/news/what-exactly-is-node-js-ae36e97449f5','freeCodeCamp','Top 20 on Medium, May 2018 · 40,000+ claps'],
+ ['How does JavaScript really work? Part 1','https://blog.bitsrc.io/how-does-javascript-really-work-part-1-7681dd54a36d','Bits and Pieces'],
+ ['How does JavaScript really work? Part 2','https://blog.bitsrc.io/how-does-javascript-work-part-2-40cc15360bc','Bits and Pieces'],
+ ['Web Components without a framework: let\'s build a modal','https://blog.bitsrc.io/web-components-without-a-framework-lets-build-a-modal-a450a4536340','Bits and Pieces'],
+ ['Creating a reusable accordion component that works anywhere','https://blog.bitsrc.io/creating-a-reusable-accordion-component-that-works-anywhere-2f2add05baa4','Bits and Pieces'],
+ ['Build a unit-testing suite with Mocha and Mongoose','https://blog.bitsrc.io/build-a-unit-testing-suite-with-mocha-and-mongoose-eba06c3b3625','Bits and Pieces'],
+ ['Understanding a RESTful API using Node.js, TypeScript and Pokemon','https://blog.bitsrc.io/understanding-a-restful-api-using-node-js-and-typescript-6f9cede6b579','Bits and Pieces']];
+$('#posts').innerHTML=posts.map(([t,u,pub,n])=>`<li><a href="${u}"><b>${t}${n?`<small class="up" style="display:block;font-weight:500;font-size:14px">${n}</small>`:''}</b><span>${pub} ↗</span></a></li>`).join('');
 const arch=[['dynamo-keyValue-store','Java'],['react-eCommerce','React'],['typescript-node-api','TypeScript'],['book-store','PHP'],['cyber-bullying-prevention','Ionic'],['lifeline','Ionic']];
 $('#arch').innerHTML=arch.map(a=>`<li><a href="https://github.com/priyesh18/${a[0]}"><b>${a[0]}</b><span>${a[1]} ↗</span></a></li>`).join('');
 

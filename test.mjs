@@ -95,3 +95,11 @@ t("projects are found by a topic only this site uses", () => {
   assert.equal(TOPIC, "priyeshpatel-me");
   assert.notEqual(TOPIC, "portfolio");
 });
+
+// Regression: five articles shipped without links; every research note must link to the article.
+t("every research note links to its article", () => {
+  const html = readFileSync("site/index.html", "utf8");
+  const block = html.slice(html.indexOf("const posts="), html.indexOf("$('#posts')"));
+  const rows = [...block.matchAll(/\['([^']|\\')+?','(https:\/\/[^']+)'/g)];
+  assert.equal(rows.length, 7);
+});
