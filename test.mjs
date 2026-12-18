@@ -50,7 +50,7 @@ t("page loads data relatively and has no hard-coded project list", () => {
   const html = readFileSync("site/index.html", "utf8");
   assert.match(html, /fetch\('data\.json'\)/);
   assert.doesNotMatch(html, /sample text|sample values|placeholder/i, "no placeholder copy on the live site");
-  assert.doesNotMatch(html, /SUDK|TMBL|BRUN|BDGT/, "project copy comes from data.json, not the page");
+  assert.doesNotMatch(html, /SUDK|TMBL|ZOOM|BDGT/, "project copy comes from data.json, not the page");
 });
 
 t("a new repo with only the topic gets sensible defaults from GitHub", () => {
@@ -71,12 +71,12 @@ t("a repo with no homepage has no Buy link, and an empty description stays empty
 });
 
 t("overrides keep the hand-tuned copy for existing projects", () => {
-  const h = describe({ name: "betterrun", nameWithOwner: "priyesh18/betterrun", homepageUrl: "", repositoryTopics: [] }, 0);
-  assert.equal(h.ticker, "BRUN");
-  assert.equal(h.name, "betterRun");
-  assert.equal(h.url, "https://games.priyeshpatel.me/betterrun/");
-  // Regression: these repos are named tambola/betterrun on GitHub (local folders differ); overrides are keyed by GitHub name.
-  for (const k of ["sudoku", "tambola", "betterrun", "budget-app"]) assert.ok(OVERRIDES[k], k);
+  const h = describe({ name: "zoomies", nameWithOwner: "priyesh18/zoomies", homepageUrl: "", repositoryTopics: [] }, 0);
+  assert.equal(h.ticker, "ZOOM");
+  assert.equal(h.name, "Zoomies");
+  assert.equal(h.url, "https://games.priyeshpatel.me/zoomies/");
+  // Regression: these repos are named tambola/zoomies on GitHub (local folders differ); overrides are keyed by GitHub name.
+  for (const k of ["sudoku", "tambola", "zoomies", "budget-app"]) assert.ok(OVERRIDES[k], k);
 });
 
 t("tickers are four upper-case letters even for odd names", () => {

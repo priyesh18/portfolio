@@ -16,12 +16,12 @@ const PALETTE = ["#8fd0ff", "#ffd166", "#7be0bd", "#ffb3cf", "#c9b8ff", "#ffc29a
 export const OVERRIDES = {
   sudoku: { ticker: "SUDK", name: "Sudoku", url: "https://games.priyeshpatel.me/sudoku/", why: "Hints that teach you how to think.", tags: ["Vanilla JS", "PWA", "Offline"], color: "#8fd0ff" },
   tambola: { ticker: "TMBL", name: "Tambola", url: "https://games.priyeshpatel.me/tambola/", why: "Housie with a food twist.", tags: ["Vite", "PWA"], color: "#ffd166" },
-  betterrun: { ticker: "BRUN", name: "betterRun", url: "https://games.priyeshpatel.me/betterrun/", why: "Cats racing across cities, online.", tags: ["Canvas", "WebSockets", "Workers"], color: "#7be0bd" },
+  zoomies: { ticker: "ZOOM", name: "Zoomies", url: "https://games.priyeshpatel.me/zoomies/", why: "Cats racing across cities, online.", tags: ["Canvas", "WebSockets", "Workers"], color: "#7be0bd" },
   "budget-app": { ticker: "BDGT", name: "Budget", url: "https://budget-demo.priyeshpatel.me", why: "Knows my accounts, bills and loans. Demo data.", tags: ["Next.js", "SQL", "Vercel"], color: "#ffb3cf" },
 };
 // Shown until real issues labelled `roadmap` exist in the project repos.
 export const PROPOSED = [
-  { ticker: "BRUN", title: "A second city to race in", when: "2027-01", proposed: true },
+  { ticker: "ZOOM", title: "A second city to race in", when: "2027-01", proposed: true },
   { ticker: "BDGT", title: "Visual polish pass on real-looking data", when: "2027-01", proposed: true },
 ];
 
