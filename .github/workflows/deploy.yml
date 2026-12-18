@@ -1,6 +1,7 @@
 # Builds data.json from the private project repos, then deploys site/ to GitHub Pages (priyeshpatel.me).
 # Runs on push, twice a week (Mon and Thu, 14:00 UTC) so the commit "prices" stay fresh, and on demand.
-# PORTFOLIO_READ_TOKEN: fine-grained PAT, read-only (Contents, Issues, Actions, Metadata) on the 4 project repos.
+# Projects = every repo of priyesh18 with the `priyeshpatel-me` topic (see scripts/commits.mjs).
+# PORTFOLIO_READ_TOKEN: fine-grained PAT, read-only (Contents, Issues, Actions, Metadata), all repositories.
 name: Deploy
 on:
   push:
@@ -31,19 +32,10 @@ jobs:
         env:
           T: ${{ secrets.PORTFOLIO_READ_TOKEN }}
         run: test -n "$T" || { echo "::error::Add the PORTFOLIO_READ_TOKEN secret (see AGENTS.md)"; exit 1; }
-      - uses: actions/checkout@v4
-        with: { repository: priyesh18/sudoku, token: "${{ secrets.PORTFOLIO_READ_TOKEN }}", path: repos/sudoku, fetch-depth: 0 }
-      - uses: actions/checkout@v4
-        with: { repository: priyesh18/tambola, token: "${{ secrets.PORTFOLIO_READ_TOKEN }}", path: repos/next-gen-tambola, fetch-depth: 0 }
-      - uses: actions/checkout@v4
-        with: { repository: priyesh18/betterrun, token: "${{ secrets.PORTFOLIO_READ_TOKEN }}", path: repos/betterRun, fetch-depth: 0 }
-      - uses: actions/checkout@v4
-        with: { repository: priyesh18/budget-app, token: "${{ secrets.PORTFOLIO_READ_TOKEN }}", path: repos/budget-app, fetch-depth: 0 }
       - name: Build data.json
         env:
           GH_TOKEN: ${{ secrets.PORTFOLIO_READ_TOKEN }}
-          PROJECTS: repos
-        run: node scripts/commits.mjs > site/data.json && node -e 'const d=require("./site/data.json");if(!d.holdings.every(h=>h.total>0))process.exit(1)'
+        run: gh auth setup-git && node scripts/commits.mjs > site/data.json && node -e 'const d=require("./site/data.json");if(!d.holdings.every(h=>h.total>0))process.exit(1)'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

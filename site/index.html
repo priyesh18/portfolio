@@ -289,13 +289,8 @@ const $=s=>document.querySelector(s),root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
-const META={
- SUDK:{why:'Hints that teach you how to think.',tags:['Vanilla JS','PWA','Offline'],c:'#8fd0ff'},
- TMBL:{why:'Housie with a food twist.',tags:['Vite','PWA'],c:'#ffd166'},
- BRUN:{why:'Cats racing across cities, online.',tags:['Canvas','WebSockets','Workers'],c:'#7be0bd'},
- BDGT:{why:'Knows my accounts, bills and loans. Demo data.',tags:['Next.js','SQL','Vercel'],c:'#ffb3cf'},
- PRIY:{c:'#2fd6a2'}};
-const col=t=>(META[t]||{c:'#ddd'}).c;
+// Colours come from data.json (one per holding); $PRIY is the page's own.
+const COLORS={PRIY:'#2fd6a2'},col=t=>esc(COLORS[t]||'#ddd');
 
 /* theme */
 const modes=['Auto','Light','Dark'];let mi=0;
@@ -344,7 +339,7 @@ const draw=(svg,pts,{axis=false,stroke='var(--up)',anim=false,soft='var(--soft)'
 const countUp=(el,to,pre='')=>{if(calm){el.textContent=pre+to;return}const t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1200,1);el.textContent=pre+Math.round(to*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 
 fetch('data.json').then(r=>r.json()).then(data=>{
-  const H=data.holdings,end=day(data.asOf);
+  const H=data.holdings;H.forEach(h=>COLORS[h.ticker]=h.color);const end=day(data.asOf);
   const all=H.flatMap(h=>h.days),first=day(all.map(d=>d[0]).sort()[0]);
   const merged=[...all.reduce((m,[d,n])=>m.set(d,(m.get(d)||0)+n),new Map())].sort((a,b)=>a[0]<b[0]?-1:1);
   const total=H.reduce((s,h)=>s+h.total,0),l30=H.reduce((s,h)=>s+h.last30,0);
@@ -374,16 +369,16 @@ fetch('data.json').then(r=>r.json()).then(data=>{
   svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;svg.querySelector('.cx')?.setAttribute('opacity',0);svg.querySelector('.cd')?.setAttribute('opacity',0)});
 
   /* segments */
-  $('#rows').innerHTML=H.map((h,i)=>{const m=META[h.ticker]||{why:'',tags:[]};return `<details class="h"><summary>
-    <div class="nm"><div class="tk" style="--c:${col(h.ticker)}">$${esc(h.ticker)}</div><div><b>${esc(h.name)}</b><span>${esc(m.why)}</span></div></div>
+  $('#rows').innerHTML=H.map((h,i)=>{return `<details class="h"><summary>
+    <div class="nm"><div class="tk" style="--c:${col(h.ticker)}">$${esc(h.ticker)}</div><div><b>${esc(h.name)}</b><span>${esc(h.why)}</span></div></div>
     <svg class="spark" data-i="${i}" aria-hidden="true"></svg>
     <div class="num t">${h.total}<small>total</small></div>
     <div class="num up">▲ ${h.last30}<small>30 days</small></div>
-    <a class="buy" href="${esc(h.url)}" onclick="event.stopPropagation()">Buy →</a></summary>
+    ${h.url?`<a class="buy" href="${esc(h.url)}" onclick="event.stopPropagation()">Buy →</a>`:'<span class="buy" style="opacity:.5">Private</span>'}</summary>
     <div class="det"><svg data-big="${i}" aria-hidden="true"></svg><dl>
       <dt>Listed</dt><dd>${fmt(h.since)}</dd><dt>Commits</dt><dd>${h.total}</dd><dt>Past 30 days</dt><dd class="up">▲ ${h.last30}</dd>
       <dt>Build</dt><dd class="${h.ci=='success'?'ok':'bad'}">${h.ci=='success'?'Passing':esc(h.ci)}</dd>
-      <dt>Built with</dt><dd><div class="tags">${m.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></dd></dl></div></details>`}).join('');
+      <dt>Built with</dt><dd><div class="tags">${(h.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></dd></dl></div></details>`}).join('');
   const sp=()=>{document.querySelectorAll('svg[data-i]').forEach(s=>{const h=H[s.dataset.i];draw(s,series(h.days,new Date(end.getTime()-90*864e5),end))});
     document.querySelectorAll('svg[data-big]').forEach(s=>{if(s.clientWidth){const h=H[s.dataset.big];draw(s,series(h.days,day(h.since),end),{axis:true})}})};
   const ro2=new ResizeObserver(sp);ro2.observe($('#rows'));

@@ -1,7 +1,7 @@
 // Run: node test.mjs
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { toDays, last30, newsworthy, clean, pickNews, REPOS } from "./scripts/commits.mjs";
+import { toDays, last30, newsworthy, clean, pickNews, describe, autoTicker, OVERRIDES, TOPIC } from "./scripts/commits.mjs";
 
 const t = (name, fn) => { fn(); console.log("ok -", name); };
 
@@ -46,17 +46,52 @@ t("only the site's own files ship (no scripts, tests or resumes under other name
   assert.deepEqual(shipped, ["Priyesh-Patel-Resume.pdf", "favicon.svg", "index.html"]);
 });
 
-t("page loads data relatively and links every holding's live app", () => {
+t("page loads data relatively and has no hard-coded project list", () => {
   const html = readFileSync("site/index.html", "utf8");
   assert.match(html, /fetch\('data\.json'\)/);
   assert.doesNotMatch(html, /sample text|sample values|placeholder/i, "no placeholder copy on the live site");
-  for (const r of REPOS) assert.ok(r.url.startsWith("https://"), r.url);
+  assert.doesNotMatch(html, /SUDK|TMBL|BRUN|BDGT/, "project copy comes from data.json, not the page");
 });
 
-// Regression: the tambola repo is priyesh18/tambola (local folder next-gen-tambola); a wrong name 404'd the data build.
-t("deploy checks out every project repo, by its GitHub name, into repos/<dir>", () => {
+t("a new repo with only the topic gets sensible defaults from GitHub", () => {
+  const h = describe({ name: "chess-clock", nameWithOwner: "priyesh18/chess-clock", description: "A clock for blitz.",
+    homepageUrl: "https://games.priyeshpatel.me/chess/", repositoryTopics: [{ name: "priyeshpatel-me" }, { name: "pwa" }],
+    defaultBranchRef: { name: "main" } }, 5, {});
+  assert.deepEqual([h.ticker, h.name, h.url, h.why, h.tags, h.repo, h.branch],
+    ["CHES", "Chess clock", "https://games.priyeshpatel.me/chess/", "A clock for blitz.", ["pwa"], "priyesh18/chess-clock", "main"]);
+  assert.match(h.color, /^#[0-9a-f]{6}$/);
+});
+
+t("a repo with no homepage has no Buy link, and an empty description stays empty", () => {
+  const h = describe({ name: "secret-tool", nameWithOwner: "priyesh18/secret-tool", description: null, homepageUrl: "", repositoryTopics: null }, 0, {});
+  assert.equal(h.url, null);
+  assert.equal(h.why, "");
+  assert.deepEqual(h.tags, []);
+  assert.equal(h.branch, "main");
+});
+
+t("overrides keep the hand-tuned copy for existing projects", () => {
+  const h = describe({ name: "betterrun", nameWithOwner: "priyesh18/betterrun", homepageUrl: "", repositoryTopics: [] }, 0);
+  assert.equal(h.ticker, "BRUN");
+  assert.equal(h.name, "betterRun");
+  assert.equal(h.url, "https://games.priyeshpatel.me/betterrun/");
+  // Regression: these repos are named tambola/betterrun on GitHub (local folders differ); overrides are keyed by GitHub name.
+  for (const k of ["sudoku", "tambola", "betterrun", "budget-app"]) assert.ok(OVERRIDES[k], k);
+});
+
+t("tickers are four upper-case letters even for odd names", () => {
+  assert.equal(autoTicker("x2-y"), "XY");
+  assert.equal(autoTicker("123"), "PROJ");
+});
+
+t("deploy discovers projects instead of checking out a fixed list", () => {
   const yml = readFileSync(".github/workflows/deploy.yml", "utf8");
-  const checkouts = [...yml.matchAll(/repository: ([\w-]+\/[\w.-]+),.*?path: repos\/([\w.-]+)/g)].map(m => [m[1], m[2]]);
-  assert.deepEqual(checkouts.sort(), REPOS.map(r => [r.repo, r.dir]).sort());
-  assert.equal(REPOS.find(r => r.dir === "next-gen-tambola").repo, "priyesh18/tambola");
+  assert.doesNotMatch(yml, /repository: priyesh18\//, "no hard-coded project checkouts");
+  assert.match(yml, /gh auth setup-git && node scripts\/commits\.mjs/);
+});
+
+// Regression: the generic `portfolio` topic pulled in an unrelated old repo (gatsby-portfolio).
+t("projects are found by a topic only this site uses", () => {
+  assert.equal(TOPIC, "priyeshpatel-me");
+  assert.notEqual(TOPIC, "portfolio");
 });
