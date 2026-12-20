@@ -103,3 +103,11 @@ t("every research note links to its article", () => {
   const rows = [...block.matchAll(/\['([^']|\\')+?','(https:\/\/[^']+)'/g)];
   assert.equal(rows.length, 7);
 });
+
+// Regression: on phones the page scrolled sideways. The nowrap publication label in a
+// research-note row shrank below its text, and the one-column grid grew to fit it.
+t("phone layout: nowrap labels don't shrink, one-column grids can't grow past the screen", () => {
+  const css = readFileSync("site/index.html", "utf8");
+  assert.match(css.match(/\.list span\{[^}]*\}/)[0], /flex:none/);
+  assert.doesNotMatch(css, /grid-template-columns:\s*1fr\s*[;}]/);
+});
